@@ -1,0 +1,153 @@
+/* 全局基础样式：主要承载 Markdown 渲染样式与滚动条美化，
+   原子类交给 WindiCSS，这里只放无法用原子类表达的富文本样式。 */
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 细滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 3px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== Markdown 富文本样式 ===== */
+.markdown-body {
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+.markdown-body p {
+  margin: 0.5em 0;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  margin: 0.8em 0 0.4em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.markdown-body h1 {
+  font-size: 1.4em;
+}
+.markdown-body h2 {
+  font-size: 1.25em;
+}
+.markdown-body h3 {
+  font-size: 1.1em;
+}
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.5em 0;
+  padding-left: 1.4em;
+}
+.markdown-body ul {
+  list-style: disc;
+}
+.markdown-body ol {
+  list-style: decimal;
+}
+.markdown-body li {
+  margin: 0.2em 0;
+}
+.markdown-body blockquote {
+  margin: 0.6em 0;
+  padding: 0.2em 0.9em;
+  border-left: 3px solid #d0d7de;
+  color: #57606a;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 0 4px 4px 0;
+}
+.markdown-body code {
+  padding: 0.15em 0.4em;
+  margin: 0;
+  font-size: 0.88em;
+  background: rgba(127, 127, 127, 0.15);
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+.markdown-body pre {
+  margin: 0.6em 0;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  background: #1e1e2e;
+  border-radius: 8px;
+}
+.markdown-body pre code {
+  padding: 0;
+  background: transparent;
+  color: #e6e6e6;
+  font-size: 0.86em;
+}
+.markdown-body a {
+  color: #4f7cff;
+  text-decoration: none;
+}
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+.markdown-body hr {
+  margin: 1em 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+.markdown-body table {
+  border-collapse: collapse;
+  margin: 0.6em 0;
+  width: 100%;
+  font-size: 0.9em;
+}
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid #d0d7de;
+  padding: 0.4em 0.7em;
+  text-align: left;
+}
+.markdown-body th {
+  background: rgba(0, 0, 0, 0.03);
+}
+.markdown-body img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* 流式光标：生成中在文本末尾闪烁 */
+.streaming-cursor::after {
+  content: "▋";
+  margin-left: 2px;
+  animation: blink 1s steps(2, start) infinite;
+  color: #4f7cff;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}

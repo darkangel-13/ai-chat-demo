@@ -1,0 +1,25 @@
+# 依赖
+node_modules
+.bun
+
+# 构建产物
+dist
+dist-ssr
+
+# 自动生成的组件声明（unplugin-vue-components）
+src/components.d.ts
+
+# 本地环境变量覆盖
+.env.local
+.env.*.local
+
+# 日志
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# 编辑器/系统
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
